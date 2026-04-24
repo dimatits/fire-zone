@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Зона Огня — Мангальные зоны от производителя</title>
+    <meta name="description" content="Своя мангальная зона с доставкой по РФ. Стационарные, переносные мангалы и мангалы с крышей от производителя.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --graphite: #0d0d0d;
+            --graphite-light: #1a1a1a;
+            --graphite-card: #141414;
+            --ember: #e63946;
+            --ember-glow: #f4a261;
+            --text-primary: #ffffff;
+            --text-secondary: #a8a8a8;
+            --border: #2a2a2a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--graphite);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* ===== PRELOADER ===== */
+        #preloader {
+            position: fixed; inset: 0;
+            background: var(--graphite);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease;
+        }
+        #preloader.hidden { opacity: 0; pointer-events: none; }
+
+        .preloader-fire {
+            width: 120px; height: 120px;
+            position: relative;
+        }
+        .preloader-fire svg {
+            width: 100%; height: 100%;
+            filter: drop-shadow(0 0 20px var(--ember));
+        }
+        .preloader-logo-text {
+            margin-top: 24px;
+            font-size: 28px; font-weight: 900;
+            letter-spacing: 4px;
+            background: linear-gradient(90deg, #333, var(--ember), var(--ember-glow));
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: heatUp 2s ease forwards;
+        }
+        @keyframes heatUp {
+            0% { background-position: 200% 0; filter: brightness(0.3); }
+            100% { background-position: 0% 0; filter: brightness(1.2); }
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed; top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 16px 40px;
+            display: flex; align-items: center; justify-content: space-between;
+            transition: all 0.4s ease;
+        }
+        header.scrolled {
+            background: rgba(13, 13, 13, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex; align-items: center; gap: 12px;
+            text-decoration: none;
+        }
+        .logo-icon {
+            width: 48px; height: 48px;
+            position: relative;
+        }
+        .logo-icon svg {
+            width: 100%; height: 100%;
+            filter: drop-shadow(0 0 8px var(--ember));
+        }
+        .logo-text {
+            font-size: 22px; font-weight: 900;
+            color: var(--text-primary);
+            letter-spacing: 2px;
+        }
+
+        nav { display: flex; gap: 32px; align-items: center; }
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px; font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            position: relative;
+        }
+        nav a::after {
+            content: ''; position: absolute;
+            bottom: -4px; left: 0; width: 0; height: 2px;
+            background: var(--ember);
+            transition: width 0.3s;
+        }
+        nav a:hover { color: var(--text-primary); }
+        nav a:hover::after { width: 100%; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--ember), #c1121f);
+            color: white; border: none;
+            padding: 14px 28px;
+            font-size: 13px; font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            animation: pulse 2s ease-in-out infinite;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.4); }
+            50% { box-shadow: 0 0 20px 8px rgba(230, 57, 70, 0.2); }
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(230, 57, 70, 0.4);
+        }
+        .btn-primary::before {
+            content: ''; position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+        .btn-primary:hover::before {
+            transform: translateX(100%);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 20px 80px;
+        }
+        #fireCanvas {
+            position: absolute; inset: 0;
+            z-index: 0;
+        }
+        .hero-content {
+            position: relative; z-index: 2;
+            max-width: 900px;
+        }
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 72px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            text-shadow: 0 4px 30px rgba(0,0,0,0.8);
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--ember), var(--ember-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: clamp(16px, 2vw, 22px);
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto; margin-right: auto;
+        }
+        .hero .btn-primary {
+            font-size: 15px;
+            padding: 18px 40px;
+        }
+
+        /* ===== SECTIONS COMMON ===== */
+        section { padding: 100px 40px; position: relative; }
+        .section-title {
+            font-size: clamp(28px, 4vw, 48px);
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 60px;
+            font-size: 16px;
+        }
+
+        /* ===== CATALOG ===== */
+        #catalog { background: var(--graphite-light); }
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .catalog-card {
+            background: var(--graphite-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.4s, box-shadow 0.4s;
+            position: relative;
+        }
+        .catalog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(230, 57, 70, 0.15);
+        }
+        .catalog-card::before {
+            content: ''; position: absolute;
+            inset: 0; border-radius: 12px;
+            border: 2px solid transparent;
+            transition: border-color 0.4s;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .catalog-card:hover::before {
+            border-color: var(--ember);
+            box-shadow: inset 0 0 30px rgba(230, 57, 70, 0.1);
+        }
+        .card-image {
+            width: 100%; height: 280px;
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            display: flex; align-items: center; justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .card-image .placeholder {
+            width: 80%; height: 80%;
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            color: var(--text-secondary);
+            font-size: 13px;
+            gap: 8px;
+        }
+        .card-image .placeholder svg {
+            width: 48px; height: 48px;
+            opacity: 0.3;
+        }
+        .card-info { padding: 24px; }
+        .card-info h3 {
+            font-size: 22px; font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .card-info p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .card-price {
+            font-size: 24px; font-weight: 900;
+            color: var(--ember);
+            margin-bottom: 16px;
+        }
+        .btn-card {
+            width: 100%;
+            background: transparent;
+            border: 1px solid var(--ember);
+            color: var(--ember);
+            padding: 14px;
+            font-size: 13px; font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-card:hover {
+            background: var(--ember);
+            color: white;
+            box-shadow: 0 0 30px rgba(230, 57, 70, 0.3);
+        }
+        .sparks {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        /* ===== ACCESSORIES ===== */
+        #accessories { background: var(--graphite); }
+        .accessories-scroll {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            padding: 20px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--ember) var(--graphite-light);
+        }
+        .accessories-scroll::-webkit-scrollbar {
+            height: 6px;
+        }
+        .accessories-scroll::-webkit-scrollbar-thumb {
+            background: var(--ember);
+            border-radius: 3px;
+        }
+        .accessory-item {
+            min-width: 200px;
+            background: var(--graphite-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .accessory-item:hover {
+            transform: translateY(-4px);
+            border-color: var(--ember);
+        }
+        .accessory-img {
+            width: 100%; height: 140px;
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+        .accessory-item h4 {
+            font-size: 14px; font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .accessory-item span {
+            color: var(--ember);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        /* ===== GALLERY ===== */
+        #gallery { background: var(--graphite-light); }
+        .gallery-filters {
+            display: flex; gap: 12px;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 10px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 13px; font-weight: 600;
+            transition: all 0.3s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            border-color: var(--ember);
+            color: var(--ember);
+            background: rgba(230, 57, 70, 0.1);
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .gallery-item {
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-secondary);
+            font-size: 13px;
+            transition: transform 0.3s;
+        }
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 40px rgba(230, 57, 70, 0.2);
+        }
+        .gallery-item::after {
+            content: 'Фото';
+            position: absolute;
+            bottom: 12px; left: 12px;
+            background: rgba(0,0,0,0.7);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+
+        /* ===== PRODUCTION ===== */
+        #production { background: var(--graphite); }
+        .production-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .production-text h3 {
+            font-size: 32px; font-weight: 900;
+            margin-bottom: 20px;
+        }
+        .production-text p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+        .production-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .prod-img {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+        .prod-img:first-child { grid-column: span 2; aspect-ratio: 16/9; }
+
+        /* ===== DELIVERY ===== */
+        #delivery { background: var(--graphite-light); }
+        .delivery-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .delivery-card {
+            background: var(--graphite-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .delivery-card:hover {
+            border-color: var(--ember);
+            transform: translateY(-4px);
+        }
+        .delivery-icon {
+            width: 64px; height: 64px;
+            margin: 0 auto 20px;
+            background: rgba(230, 57, 70, 0.1);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .delivery-icon svg { width: 32px; height: 32px; }
+        .delivery-card h3 {
+            font-size: 20px; font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .delivery-card p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .delivery-card .price-tag {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 8px 20px;
+            background: var(--ember);
+            color: white;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--graphite);
+            border-top: 1px solid var(--border);
+            padding: 60px 40px 30px;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+        }
+        .footer-col h4 {
+            font-size: 14px; font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+        .footer-col p, .footer-col a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            line-height: 2;
+            display: block;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover { color: var(--ember); }
+        .footer-form {
+            display: flex; flex-direction: column;
+            gap: 12px;
+        }
+        .footer-form input {
+            background: var(--graphite-light);
+            border: 1px solid var(--border);
+            padding: 14px 16px;
+            border-radius: 4px;
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .footer-form input:focus { border-color: var(--ember); }
+        .footer-form input::placeholder { color: #555; }
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: #555;
+            font-size: 13px;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.85);
+            display: none; align-items: center; justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: var(--graphite-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 480px;
+            width: 100%;
+            position: relative;
+            animation: modalIn 0.4s ease;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal h3 {
+            font-size: 24px; font-weight: 900;
+            margin-bottom: 8px;
+        }
+        .modal p {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+        .modal-close {
+            position: absolute;
+            top: 16px; right: 16px;
+            background: none; border: none;
+            color: var(--text-secondary);
+            font-size: 24px;
+            cursor: pointer;
+            width: 36px; height: 36px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        .modal-close:hover {
+            background: rgba(230, 57, 70, 0.2);
+            color: var(--ember);
+        }
+        .modal-form { display: flex; flex-direction: column; gap: 16px; }
+        .modal-form input, .modal-form select {
+            background: var(--graphite-light);
+            border: 1px solid var(--border);
+            padding: 14px 16px;
+            border-radius: 4px;
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+        .modal-form input:focus, .modal-form select:focus { border-color: var(--ember); }
+        .modal-form .btn-primary {
+            width: 100%;
+            animation: none;
+            margin-top: 8px;
+        }
+
+        /* ===== SCROLL REVEAL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== MOBILE ===== */
+        @media (max-width: 768px) {
+            header { padding: 12px 20px; }
+            nav { display: none; }
+            .mobile-menu-btn { display: flex; }
+            section { padding: 60px 20px; }
+            .production-content { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; text-align: center; }
+            .catalog-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+    <div class="preloader-fire">
+        <svg viewBox="0 0 100 100" fill="none">
+            <path d="M50 95C50 95 20 75 20 45C20 25 35 10 50 5C65 10 80 25 80 45C80 75 50 95 50 95Z" fill="url(#fireGrad)" opacity="0.9">
+                <animate attributeName="d" dur="1.5s" repeatCount="indefinite"
+                    values="M50 95C50 95 20 75 20 45C20 25 35 10 50 5C65 10 80 25 80 45C80 75 50 95 50 95Z;
+                            M50 95C50 95 15 72 15 42C15 22 32 8 50 3C68 8 85 22 85 42C85 72 50 95 50 95Z;
+                            M50 95C50 95 20 75 20 45C20 25 35 10 50 5C65 10 80 25 80 45C80 75 50 95 50 95Z"/>
+            </path>
+            <path d="M50 85C50 85 30 70 30 50C30 35 40 25 50 20C60 25 70 35 70 50C70 70 50 85 50 85Z" fill="url(#fireGrad2)" opacity="0.7">
+                <animate attributeName="d" dur="1.2s" repeatCount="indefinite"
+                    values="M50 85C50 85 30 70 30 50C30 35 40 25 50 20C60 25 70 35 70 50C70 70 50 85 50 85Z;
+                            M50 85C50 85 25 68 25 48C25 33 38 22 50 17C62 22 75 33 75 48C75 68 50 85 50 85Z;
+                            M50 85C50 85 30 70 30 50C30 35 40 25 50 20C60 25 70 35 70 50C70 70 50 85 50 85Z"/>
+            </path>
+            <defs>
+                <linearGradient id="fireGrad" x1="50" y1="5" x2="50" y2="95">
+                    <stop offset="0%" stop-color="#f4a261"/>
+                    <stop offset="50%" stop-color="#e63946"/>
+                    <stop offset="100%" stop-color="#9d0208"/>
+                </linearGradient>
+                <linearGradient id="fireGrad2" x1="50" y1="20" x2="50" y2="85">
+                    <stop offset="0%" stop-color="#ffb703"/>
+                    <stop offset="100%" stop-color="#e63946"/>
+                </linearGradient>
+            </defs>
+        </svg>
+    </div>
+    <div class="preloader-logo-text">ЗОНА ОГНЯ</div>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+    <a href="#" class="logo">
+        <div class="logo-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+                <rect x="8" y="20" width="32" height="20" rx="2" fill="#2a2a2a" stroke="#e63946" stroke-width="1.5"/>
+                <rect x="12" y="24" width="24" height="12" rx="1" fill="#1a1a1a"/>
+                <line x1="14" y1="40" x2="10" y2="46" stroke="#e63946" stroke-width="2" stroke-linecap="round"/>
+                <line x1="34" y1="40" x2="38" y2="46" stroke="#e63946" stroke-width="2" stroke-linecap="round"/>
+                <path d="M20 12C20 12 18 6 24 4C30 6 28 12 28 12" stroke="#e63946" stroke-width="2" fill="none" stroke-linecap="round">
+                    <animate attributeName="d" dur="1s" repeatCount="indefinite"
+                        values="M20 12C20 12 18 6 24 4C30 6 28 12 28 12;
+                                M20 12C20 12 17 5 24 2C31 5 29 12 29 12;
+                                M20 12C20 12 18 6 24 4C30 6 28 12 28 12"/>
+                </path>
+                <path d="M24 12V20" stroke="#e63946" stroke-width="1.5"/>
+                <circle cx="24" cy="8" r="1.5" fill="#f4a261">
+                    <animate attributeName="opacity" dur="0.8s" repeatCount="indefinite" values="1;0.3;1"/>
+                </circle>
+            </svg>
+        </div>
+        <span class="logo-text">ЗОНА ОГНЯ</span>
+    </a>
+    <nav>
+        <a href="#catalog">Каталог</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#production">О производстве</a>
+        <a href="#delivery">Доставка</a>
+        <a href="#contacts">Контакты</a>
+    </nav>
+    <button class="btn-primary" onclick="openModal()">Проконсультироваться с менеджером</button>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <canvas id="fireCanvas"></canvas>
+    <div class="hero-content">
+        <h1>Своя <span>мангальная зона</span><br>с доставкой по РФ</h1>
+        <p>Стационарные, переносные и мангалы с крышей — от производителя. Установим за 1 день.</p>
+        <a href="#gallery" class="btn-primary">Смотреть каталог</a>
+    </div>
+</section>
+
+<!-- CATALOG -->
+<section id="catalog">
+    <h2 class="section-title reveal">Каталог</h2>
+    <p class="section-subtitle reveal">Выберите свою модель мангала</p>
+    <div class="catalog-grid">
+        <div class="catalog-card reveal">
+            <div class="card-image">
+                <div class="placeholder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <path d="M21 15l-5-5L5 21"/>
+                    </svg>
+                    <span>Фото стационарного мангала<br>800×600</span>
+                </div>
+            </div>
+            <div class="card-info">
+                <h3>Стационарные</h3>
+                <p>Надёжные мангалы для постоянной установки на участке. Прочный металл, долговечное покрытие.</p>
+                <div class="card-price">от 45 000 ₽</div>
+                <button class="btn-card" onclick="openModal('Стационарные')">Подробнее</button>
+            </div>
+        </div>
+        <div class="catalog-card reveal">
+            <div class="card-image">
+                <div class="placeholder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <path d="M21 15l-5-5L5 21"/>
+                    </svg>
+                    <span>Фото переносного мангала<br>800×600</span>
+                </div>
+            </div>
+            <div class="card-info">
+                <h3>Переносные</h3>
+                <p>Компактные и мобильные мангалы для поездок на природу, дачи и пикники.</p>
+                <div class="card-price">от 18 000 ₽</div>
+                <button class="btn-card" onclick="openModal('Переносные')">Подробнее</button>
+            </div>
+        </div>
+        <div class="catalog-card reveal">
+            <div class="card-image">
+                <div class="placeholder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <path d="M21 15l-5-5L5 21"/>
+                    </svg>
+                    <span>Фото мангала с крышей<br>800×600</span>
+                </div>
+            </div>
+            <div class="card-info">
+                <h3>С крышей</h3>
+                <p>Полноценные мангальные зоны с навесом. Готовьтесь к шашлыку в любую погоду.</p>
+                <div class="card-price">от 85 000 ₽</div>
+                <button class="btn-card" onclick="openModal('С крышей')">Подробнее</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ACCESSORIES -->
+<section id="accessories">
+    <h2 class="section-title reveal">Аксессуары</h2>
+    <p class="section-subtitle reveal">Всё для идеального шашлыка</p>
+    <div class="accessories-scroll reveal">
+        <div class="accessory-item">
+            <div class="accessory-img">Фото<br>200×140</div>
+            <h4>Решётка-гриль</h4>
+            <span>1 200 ₽</span>
+        </div>
+        <div class="accessory-item">
+            <div class="accessory-img">Фото<br>200×140</div>
+            <h4>Кочерга</h4>
+            <span>800 ₽</span>
+        </div>
+        <div class="accessory-item">
+            <div class="accessory-img">Фото<br>200×140</div>
+            <h4>Чехол</h4>
+            <span>2 500 ₽</span>
+        </div>
+        <div class="accessory-item">
+            <div class="accessory-img">Фото<br>200×140</div>
+            <h4>Набор шампуров</h4>
+            <span>1 500 ₽</span>
+        </div>
+        <div class="accessory-item">
+            <div class="accessory-img">Фото<br>200×140</div>
+            <h4>Уголь древесный</h4>
+            <span>600 ₽</span>
+        </div>
+        <div class="accessory-item">
+            <div class="accessory-img">Фото<br>200×140</div>
+            <h4>Щётка для чистки</h4>
+            <span>450 ₽</span>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+    <h2 class="section-title reveal">Галерея</h2>
+    <p class="section-subtitle reveal">Наши работы на участках клиентов и производстве</p>
+    <div class="gallery-filters reveal">
+        <button class="filter-btn active" onclick="filterGallery('all', this)">Все</button>
+        <button class="filter-btn" onclick="filterGallery('installed', this)">Установлены у клиентов</button>
+        <button class="filter-btn" onclick="filterGallery('production', this)">На производстве</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item" data-category="installed">Фото 800×600<br>Установлен</div>
+        <div class="gallery-item" data-category="production">Фото 800×600<br>Производство</div>
+        <div class="gallery-item" data-category="installed">Фото 800×600<br>Установлен</div>
+        <div class="gallery-item" data-category="production">Фото 800×600<br>Производство</div>
+        <div class="gallery-item" data-category="installed">Фото 800×600<br>Установлен</div>
+        <div class="gallery-item" data-category="production">Фото 800×600<br>Производство</div>
+    </div>
+</section>
+
+<!-- PRODUCTION -->
+<section id="production">
+    <div class="production-content">
+        <div class="production-text reveal">
+            <h3>Собственное производство</h3>
+            <p>Каждый мангал создаётся вручную на нашем производстве во Владимирской области. Мы используем только качественную сталь толщиной от 4 мм и термостойкое покрытие.</p>
+            <p>Уточняем: производство находится в процессе расширения. Свяжитесь с нами — расскажем подробнее и пригласим на экскурсию.</p>
+            <button class="btn-primary" onclick="openModal()">Узнать подробнее</button>
+        </div>
+        <div class="production-images reveal">
+            <div class="prod-img">Фото 600×340<br>Производство</div>
+            <div class="prod-img">Фото 280×280<br>Деталь</div>
+            <div class="prod-img">Фото 280×280<br>Сварка</div>
+        </div>
+    </div>
+</section>
+
+<!-- DELIVERY -->
+<section id="delivery">
+    <h2 class="section-title reveal">Доставка</h2>
+    <p class="section-subtitle reveal">Привезём и установим</p>
+    <div class="delivery-cards">
+        <div class="delivery-card reveal">
+            <div class="delivery-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#e63946" stroke-width="1.5">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+            </div>
+            <h3>Владимирская область</h3>
+            <p>Доставка и установка в пределах области. Привезём, соберём и покажем, как пользоваться.</p>
+            <span class="price-tag">Бесплатно</span>
+        </div>
+        <div class="delivery-card reveal">
+            <div class="delivery-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#e63946" stroke-width="1.5">
+                    <rect x="1" y="3" width="15" height="13"/>
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                    <circle cx="5.5" cy="18.5" r="2.5"/>
+                    <circle cx="18.5" cy="18.5" r="2.5"/>
+                </svg>
+            </div>
+            <h3>По всей России</h3>
+            <p>Отправляем транспортными компаниями. Упаковка надёжная — мангал приедет в идеальном состоянии.</p>
+            <span class="price-tag">По тарифам ТК</span>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contacts">
+    <div class="footer-content">
+        <div class="footer-col">
+            <h4>Зона Огня</h4>
+            <p>Производство мангалов<br>и мангальных зон</p>
+            <p style="margin-top: 16px; color: #555;">© 2026 Зона Огня</p>
+        </div>
+        <div class="footer-col">
+            <h4>Контакты</h4>
+            <a href="tel:+79990000000">+7 (999) 000-00-00</a>
+            <a href="https://wa.me/79990000000">WhatsApp</a>
+            <p>Пн–Сб: 9:00 – 20:00</p>
+            <p>Вс: выходной</p>
+        </div>
+        <div class="footer-col">
+            <h4>Перезвоните мне</h4>
+            <form class="footer-form" onsubmit="event.preventDefault(); alert('Заявка отправлена!');">
+                <input type="text" placeholder="Ваше имя" required>
+                <input type="tel" placeholder="Телефон" required>
+                <button type="submit" class="btn-primary" style="animation: none;">Отправить</button>
+            </form>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        Мангалы от производителя с доставкой по РФ
+    </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeModal()">×</button>
+        <h3>Проконсультироваться с менеджером</h3>
+        <p>Оставьте контакты — мы перезвоним и ответим на все вопросы</p>
+        <form class="modal-form" onsubmit="event.preventDefault(); alert('Заявка отправлена! Менеджер свяжется с вами.'); closeModal();">
+            <input type="text" placeholder="Ваше имя" required>
+            <input type="tel" placeholder="Телефон" required>
+            <select id="modalProduct">
+                <option value="">Выберите модель (необязательно)</option>
+                <option value="stationary">Стационарные</option>
+                <option value="portable">Переносные</option>
+                <option value="roof">С крышей</option>
+                <option value="accessories">Аксессуары</option>
+            </select>
+            <button type="submit" class="btn-primary">Проконсультироваться</button>
+        </form>
+    </div>
+</div>
+
+<script>
+// ===== PRELOADER =====
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        document.getElementById('preloader').classList.add('hidden');
+    }, 2000);
+});
+
+// ===== HEADER SCROLL =====
+window.addEventListener('scroll', () => {
+    const header = document.getElementById('header');
+    if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+    } else {
+        header.classList.remove('scrolled');
+    }
+});
+
+// ===== FIRE CANVAS =====
+const canvas = document.getElementById('fireCanvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+    constructor() {
+        this.reset();
+    }
+    reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = canvas.height + Math.random() * 100;
+        this.size = Math.random() * 3 + 1;
+        this.speedY = Math.random() * 2 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 1;
+        this.life = 1;
+        this.decay = Math.random() * 0.008 + 0.003;
+        this.hue = Math.random() * 40 + 10;
+    }
+    update() {
+        this.y -= this.speedY;
+        this.x += this.speedX + Math.sin(this.y * 0.01) * 0.5;
+        this.life -= this.decay;
+        this.size *= 0.995;
+        if (this.life <= 0 || this.size < 0.1) this.reset();
+    }
+    draw() {
+        ctx.beginPath();
+        const gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size * 3);
+        gradient.addColorStop(0, `hsla(${this.hue}, 100%, 60%, ${this.life})`);
+        gradient.addColorStop(0.4, `hsla(${this.hue + 10}, 100%, 50%, ${this.life * 0.5})`);
+        gradient.addColorStop(1, `hsla(${this.hue + 20}, 100%, 40%, 0)`);
+        ctx.fillStyle = gradient;
+        ctx.arc(this.x, this.y, this.size * 3, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+for (let i = 0; i < 150; i++) {
+    particles.push(new Particle());
+}
+
+function animateFire() {
+    ctx.fillStyle = 'rgba(13, 13, 13, 0.15)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+        p.update();
+        p.draw();
+    });
+
+    // Glow at bottom
+    const glow = ctx.createRadialGradient(canvas.width/2, canvas.height, 0, canvas.width/2, canvas.height, canvas.height * 0.6);
+    glow.addColorStop(0, 'rgba(230, 57, 70, 0.08)');
+    glow.addColorStop(0.5, 'rgba(244, 162, 97, 0.03)');
+    glow.addColorStop(1, 'rgba(13, 13, 13, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    requestAnimationFrame(animateFire);
+}
+animateFire();
+
+// ===== SCROLL REVEAL =====
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+        }
+    });
+}, { threshold: 0.1 });
+
+reveals.forEach(el => revealObserver.observe(el));
+
+// ===== MODAL =====
+function openModal(product = '') {
+    const modal = document.getElementById('modal');
+    const select = document.getElementById('modalProduct');
+    if (product) {
+        const options = {
+            'Стационарные': 'stationary',
+            'Переносные': 'portable',
+            'С крышей': 'roof'
+        };
+        if (options[product]) select.value = options[product];
+    }
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+    if (e && e.target !== e.currentTarget && e.target.className !== 'modal-close') return;
+    document.getElementById('modal').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+// ===== GALLERY FILTER =====
+function filterGallery(category, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const items = document.querySelectorAll('.gallery-item');
+    items.forEach(item => {
+        if (category === 'all' || item.dataset.category === category) {
+            item.style.display = 'flex';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+}
+
+// ===== SMOOTH SCROLL =====
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
+</script>
+
+</body>
+</html>
